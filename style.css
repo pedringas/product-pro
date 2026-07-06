@@ -172,7 +172,8 @@ header {
     margin-bottom: 0.5rem;
 }
 
-.input-group input[type="text"] {
+.input-group input[type="text"],
+.input-group select {
     width: 100%;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--glass-border);
@@ -181,6 +182,11 @@ header {
     color: white;
     font-family: inherit;
     font-size: 1rem;
+}
+
+.input-group select option {
+    background-color: var(--bg-dark);
+    color: var(--text);
 }
 
 .logo-upload-zone {
@@ -725,12 +731,13 @@ header {
 }
 
 .price-new {
-    font-size: calc(1.3rem * var(--price-scale));
+    font-size: calc(1.2rem * var(--price-scale));
     color: #ef4444; /* Rojo para ofertas */
     font-weight: 900;
     display: flex;
     align-items: baseline;
-    gap: 4px;
+    gap: 3px;
+    white-space: nowrap;
 }
 
 .theme-marplast .price-new {
@@ -742,12 +749,13 @@ header {
 }
 
 .standard-price {
-    font-size: calc(1.3rem * var(--price-scale));
+    font-size: calc(1.2rem * var(--price-scale));
     font-weight: 800;
     color: var(--mp-orange); /* Color de identidad por defecto */
     display: flex;
     align-items: baseline;
-    gap: 4px;
+    gap: 3px;
+    white-space: nowrap;
 }
 
 /* --- Offer Badge --- */

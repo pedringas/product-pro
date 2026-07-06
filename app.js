@@ -16,6 +16,7 @@ const state = {
     history: [],
     titleScale: 1.0,
     priceScale: 1.0,
+    priceLegend: '+IVA',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp']
 };
 
@@ -89,6 +90,7 @@ const ui = {
     titleScaleValue: document.getElementById('titleScaleValue'),
     priceScale: document.getElementById('priceScale'),
     priceScaleValue: document.getElementById('priceScaleValue'),
+    priceLegend: document.getElementById('priceLegend'),
     clearCsvBtn: document.getElementById('clearCsvBtn'),
     clearImagesBtn: document.getElementById('clearImagesBtn'),
     validationSection: document.getElementById('validationSection'),
@@ -128,6 +130,10 @@ ui.priceScale.addEventListener('input', (e) => {
     ui.priceScaleValue.textContent = `${Math.round(state.priceScale * 100)}%`;
     document.documentElement.style.setProperty('--price-scale', state.priceScale);
 });
+
+if (ui.priceLegend) {
+    ui.priceLegend.addEventListener('change', (e) => state.priceLegend = e.target.value);
+}
 
 function getFooterText() {
     const now = new Date();
@@ -518,10 +524,10 @@ function renderCatalog(container, isExport) {
                                     ${prod.offerPrice ? `
                                         <div class="offer-layout">
                                             <span class="price-old">$${sanitize(prod.price)}</span>
-                                            <span class="price-new">$${sanitize(prod.offerPrice)} <span class="tax-tag">+IVA</span></span>
+                                            <span class="price-new">$${sanitize(prod.offerPrice)} <span class="tax-tag">${sanitize(state.priceLegend)}</span></span>
                                         </div>
                                     ` : `
-                                        <div class="standard-price">$${sanitize(prod.price)} <span class="tax-tag">+IVA</span></div>
+                                        <div class="standard-price">$${sanitize(prod.price)} <span class="tax-tag">${sanitize(state.priceLegend)}</span></div>
                                     `}
                                 </div>
                             </div>
